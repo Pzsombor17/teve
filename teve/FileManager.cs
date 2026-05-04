@@ -6,31 +6,20 @@ using System.Threading.Tasks;
 
 namespace teve
 {
-    public class FileManager
+    internal class FileManager
     {
-        public static List<teve> Readfile(string fileName)
+        public FileManager() { }
+        public List<teve> ReadFile(string path)
         {
-            List<teve> sorok = new List<teve>();
-            try
+            List<teve> tevek = new List<teve>();
+            string[] lines = File.ReadAllLines(path);
+            foreach (string line in lines)
             {
-                foreach (string sor in File.ReadAllLines(fileName, Encoding.UTF8))
-                {
-                    string[] temp = sor.Split(";");
-
-                    if (temp.Length == 3)
-                    {
-                        sorok.Add(new teve(temp));
-                    }
-                    
-
-                }
+                string[] data = line.Split(';');
+                teve teve = new teve(data);
+                tevek.Add(teve);
             }
-            catch (Exception error)
-            {
-                Console.WriteLine(error.Message);
-            }
-            return sorok;
-
+            return tevek;
         }
     }
 }

@@ -8,13 +8,11 @@ namespace teve
 {
     public class csapat
     {
-      public List<teve> tevecsapat { get; set; }
-      public string nev { get; set; }
+        public List<teve> tevecsapat { get; set; }
+        public string nev { get; set; }
 
         public csapat()
         {
-            tevecsapat = tevecsapat;
-            nev = nev;
         }
         public csapat(string nev)
         {
@@ -27,11 +25,11 @@ namespace teve
         }
         public override string ToString()
         {
-            return $"csapat neve: {nev}, tevecsapat: {string.Join(", ", tevecsapat)}";
+            return $"csapat neve: {nev}, tevecsapat: {String.Join(",", tevecsapat)}";
         }
-        public void hozzaadas(teve teve)
+        public void tevehozzaadas(teve teve)
         {
-            tevecsapat.Add(teve);
+            this.tevecsapat.Add(teve);
         }
         public double összteherbiras()
         {
@@ -51,20 +49,18 @@ namespace teve
             }
             return ossz / tevecsapat.Count;
         }
-        public string legidosebb()
+        int legidosebb = 0;
+        public teve LegidosebbTeve()
         {
-            int max = 0;
-            string nev = "";
-            foreach (teve teve in tevecsapat)
+            teve legidosebb = this.tevecsapat[0];
+            foreach (teve teve in this.tevecsapat)
             {
-                if (teve.kor > max)
+                if (teve.kor > legidosebb.kor)
                 {
-                    max = teve.kor;
-                    nev = teve.fajta;
+                    legidosebb = teve;
                 }
             }
-            return nev;
+            return legidosebb;
         }
-
     }
 }

@@ -13,20 +13,13 @@ namespace teve
         public int kor { get; set; }
         public double teherbiras { get; set; }
 
-        public teve()
-        {
-            fajta = fajta;
-            szin = szin;
-            kor = kor;
-            teherbiras = teherbiras;
-
-        }
+        
         public teve(string[] data)
         {
-            fajta = data[0];
-            szin = data[1];
-            kor = int.Parse(data[2]);
-            teherbiras = double.Parse(data[3]);
+            this.fajta = data[0];
+            this.szin = data[1];
+            this.kor = int.Parse(data[2]);
+            this.teherbiras = double.Parse(data[3]);
         }
         public teve(string fajta, string szin, int kor, double teherbiras)
         {
@@ -34,6 +27,14 @@ namespace teve
             this.szin = szin;
             this.kor = kor;
             this.teherbiras = teherbiras;
+        }
+        public teve()
+        {
+            fajta = fajta;
+            szin = szin;
+            kor = kor;
+            teherbiras = teherbiras;
+
         }
         public override string ToString()
         {

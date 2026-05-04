@@ -35,6 +35,18 @@ namespace teve
             }
             return ossz;
         }
-        
+        public csapat LegnagyobbTeherbirasuCsapat()
+        {
+            csapat legnagyobb = this.csapatok[0];
+            foreach (csapat csapat in this.csapatok)
+            {
+                if (csapat.összteherbiras() > legnagyobb.összteherbiras())
+                {
+                    legnagyobb = csapat;
+                }
+            }
+            return legnagyobb;
+        }
+
     }
 }
